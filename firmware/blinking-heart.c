@@ -157,6 +157,7 @@ static void power_off(void) {
 
 int main(void) {
 	SystemInit();
+	SYS_SAFE_ACCESS( R8_XT32M_TUNE = (R8_XT32M_TUNE & 0x0F) | (XTAL_CAP << 4); );
 	// Unused pins: input with pull-up, so nothing floats. PA1 has a pull-down, PA7 drives the LED.
 	R16_PIN_ALTERNATE &= ~RB_PIN_USB_EN;
 	R32_PA_CLR = LED_BIT;

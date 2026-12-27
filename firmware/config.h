@@ -16,6 +16,10 @@
 #define LISTEN_MS        345          // ... for a bit longer than one beacon interval
 #define REPLY_US         600          // after a beacon, wait this long for an answer
 
+// Built-in load capacitors of the 32 MHz crystal: 6 + 2*n pF per pin, n = 0..7. The crystal wants 12 pF in total,
+// so about 2 * (12 - 3 pF stray) = 18 pF per pin. The chip starts with 16 pF.
+#define XTAL_CAP         6
+
 #define TX_POWER         LL_TX_POWER_0_DBM   // lower = shorter range, e.g. LL_TX_POWER_MINUS_8_DBM
 
 // "Close by", in dBm. Closer to 0 = nearer. Body, pocket and walls change this a lot.

@@ -32,6 +32,9 @@ Status at the end: files ready, **nothing ordered, built or measured**.
 ### 4. Checks
 ERC 0, DRC 0, unconnected 0, schematic parity 0 on the final board. Firmware logic test passed. All assembled parts were in stock on this date.
 
+- Parts review: all datasheets and footprints checked again (table in the README). Board unchanged. Firmware now sets the crystal's built-in
+  capacitors to 18 pF (`XTAL_CAP`), the chip default is 16 pF. Not checked: JLCPCB's part rotation, look at pin 1 and + in their preview.
+
 ### 5. Gotchas
 - JLCPCB stopped printing order numbers in May 2026 and says not to add `JLCJLCJLCJLC`. Use 2D Barcode (Serial Number), Number only, Specify Position.
 - MHT150URCT: the arrow underneath points to the cathode; the mark on top seems to be on the anode side.

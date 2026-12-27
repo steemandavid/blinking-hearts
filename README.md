@@ -80,12 +80,26 @@ Positions in mm from the centre of the board, **looking at the front** (x to the
 
 1. **Never connect the red 5 V wire** (insulate it): the coin cell powers the chip, USB only carries the data.
 2. Click the pin into the holder (no battery yet), plug in the USB cable, then hold the button while inserting the battery: the chip starts its
-   USB boot loader. Check with `lsusb | grep -i 55e0`.
+   USB boot loader. Check with `lsusb | grep -i 55e0`. Nothing found? Use a fresh cell, or hold the button, insert the battery and only then
+   plug in the USB cable: the PC pulls the button signal down a little (calculated: about 2 V instead of 2.7 V).
 3. `cd firmware && make flash` (once before: `make deps`, `libusb-1.0-0-dev`, `libudev-dev` and the udev rules in
    `firmware/ch32fun/minichlink/99-minichlink.rules`), or load the `blinking-heart.bin` that `make` builds with WCHISPTool on Windows.
 
 The 3V dot stays exposed: metal touching it and the silver heart or another silver facet shorts the battery. A drop of clear
 lacquer on the dots after flashing prevents that.
+
+## Parts check (2026-12-27)
+Every part was compared with its datasheet, and every footprint with the maker's drawing. Nothing on the board had to change.
+
+| Part | Checked | Result |
+|---|---|---|
+| U1 CH572D | supply 2.0 to 3.6 V, pinout, QFN20 3 x 3 mm, 0.4 mm pitch | fits a CR2032; V5 tied to VDD33 as the datasheet allows; pin 4 left open |
+| Y1 32 MHz | 12 pF, 40 ohm, pads 1/3 crystal, 2/4 ground | no external capacitors; built-in ones set to 18 pF (`XTAL_CAP`) |
+| C1 to C3 | 100 nF 16 V, 2x 10 uF 6.3 V | more than the 2.2 uF + 100 nF asked for |
+| R1, SW1 | 5.1k as in WCH's own circuit, contact between pads 1 and 4 | fine; least margin while USB is connected, see Flash step 2 |
+| R2, D1 | 1.7 to 2.3 V LED at 330 ohm | about 2 to 4 mA, dimmer on an empty battery |
+| BT1 | pads 26/32 mm, + on the bevelled side | fits; no protection against a battery put in upside down |
+| Pogo pins | barrel 1.5, flange 2.0, tip 0.9 mm | fit the 1.3 mm pads |
 
 ## First-board checks
 1. Before inserting a battery: no short between the 3V and G dots on the front.
