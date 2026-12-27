@@ -55,4 +55,4 @@ ERC 0, DRC 0, unconnected 0, schematic parity 0 on the final board. Firmware log
 - Commits use the GitHub noreply address (set for this repo only).
 
 ### 8. Blog post
-Draft in the website project: `content/posts/designing-a-circuit-board-with-claude-code.md` (not published yet, links to the repo). Update it with photos and measurements once the first pins work.
+https://www.steeman.be/posts/designing-a-circuit-board-with-claude-code/ (also in Dutch). Update it with photos and measurements once the first pins work.
