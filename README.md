@@ -8,6 +8,8 @@ with one red LED inside a silver heart, "David" above it and "Elke" below.
 
 **Status: rev 1, checked by software only (ERC, DRC, schematic parity, logic test). Never built or measured yet.**
 
+How it was designed together with Claude Code: [blog post](https://www.steeman.be/posts/designing-a-circuit-board-with-claude-code/).
+
 ## Use
 | Action | Result |
 |---|---|
