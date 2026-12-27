@@ -100,4 +100,7 @@ lacquer on the dots after flashing prevents that.
   through its hole with a paper clip.
 - `tools/` power model, footprint import, outline export
 
-Antenna geometry and radio reference: openwch/ch570 (Apache-2.0). Firmware library: cnlohr/ch32fun (MIT).
+## License
+[MIT](LICENSE), except for third-party material: the antenna geometry and radio reference come from openwch/ch570 (Apache-2.0),
+and several part footprints were imported from the LCSC/EasyEDA library.
+Firmware library: cnlohr/ch32fun (MIT).

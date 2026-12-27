@@ -48,5 +48,11 @@ ERC 0, DRC 0, unconnected 0, schematic parity 0 on the final board. Firmware log
 - Solder D1 and flash every pin (the PC still needs `libusb-1.0-0-dev` and the minichlink udev rules).
 - Measure current, range and reply timing (see "First-board checks" in the README).
 
-### 7. Blog post
-Draft in the website project: `content/posts/designing-a-circuit-board-with-claude-code.md` (not published). Update it with photos and measurements once the first pins work.
+### 7. Published
+- Public repo: https://github.com/steemandavid/blinking-hearts, MIT license (third-party parts named in the README).
+- `FAMILY_ID` moved to `firmware/family.h`, which is not in git; the repo has an example number. **Keep that file: every heart in the family needs the same number.**
+- Also kept out of git: built `.bin`/`.hex` files, `ch32fun/` and the 3D part models in `hardware/lib/3d/`.
+- Commits use the GitHub noreply address (set for this repo only).
+
+### 8. Blog post
+Draft in the website project: `content/posts/designing-a-circuit-board-with-claude-code.md` (not published yet, links to the repo). Update it with photos and measurements once the first pins work.
