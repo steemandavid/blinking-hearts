@@ -1,0 +1,13 @@
+firmware/ch32fun/
+firmware/*.elf
+firmware/*.lst
+firmware/*.map
+firmware/*_ext.bin
+__pycache__/
+*.kicad_prl
+fp-info-cache
+*-backups/
+firmware/family.h
+firmware/*.bin
+firmware/*.hex
+hardware/lib/3d/

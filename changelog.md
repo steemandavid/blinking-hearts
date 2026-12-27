@@ -1,0 +1,52 @@
+# Blinking Hearts: changelog
+
+## 2026-12-27: Rev 1 designed, ready to order
+
+Goal: heart-shaped PCB pins for the family that blink a heartbeat when another one is near, built cheaply with JLCPCB assembly.
+Status at the end: files ready, **nothing ordered, built or measured**.
+
+### 1. Decisions
+| Topic | Choice |
+|---|---|
+| Sensing | 2.4 GHz radio (CH572D), not IR; tuned for low power |
+| Battery | CR2032 in a plain holder (adults/teens only) |
+| Behaviour | blink on arrival, then calm down |
+| Quantity | 5 |
+| Front | cut gem no. 3 "Side light": red mask, white print, bare tin (from 10 designs, then 6 gem variants) |
+| Centre | "David", silver heart outline around the LED, "Elke" |
+| LED | MHT150URCT, LCSC C2764893, 1206, hand-soldered on the front |
+
+### 2. Hardware
+- Scripts in `hardware/` generate the KiCad 10 files. `gem.py` (facets) is new; the reverse-mount LED, its slot and the ECG line are gone.
+- D1 sits on B.Cu at (0,1), LED_A comes from R2 (330R).
+- J1 moved to the front: four 1.3 mm pads as "prongs" on the corners of the centre facet, for a pogo holder. This removed the hops: lanes under the chip are simpler and the front is cleaner.
+- White 10 x 2 mm block on the back (F.SilkS) marks the JLCPCB serial number position.
+- `export_fab.py` now refuses to export when ERC or DRC reports anything. `HAND` in `design.py` keeps D1 out of `bom.csv` and `cpl.csv`; `bom-complete.csv` lists everything.
+
+### 3. Firmware, case, tools
+- `firmware/`: compiles (4780 B flash, 1888 B RAM). Beacon every 0.3 s, 0.35 s listening window per 90 s.
+- `case/`: printable back cover, and a two-part flashing holder: board face down on pogo pins, held by two spring hooks.
+  Pin positions compared with the pads in the board file; no collision with board or LED in CAD.
+- `tools/`: power model, footprint import, outline export, front proposals.
+
+### 4. Checks
+ERC 0, DRC 0, unconnected 0, schematic parity 0 on the final board. Firmware logic test passed. All assembled parts were in stock on this date.
+
+### 5. Gotchas
+- JLCPCB stopped printing order numbers in May 2026 and says not to add `JLCJLCJLCJLC`. Use 2D Barcode (Serial Number), Number only, Specify Position.
+- MHT150URCT: the arrow underneath points to the cathode; the mark on top seems to be on the anode side.
+- The silver heart is ground: no solder bridge from the LED's + pad.
+- pcbnew: add a footprint to the board before calling `Flip()`, the other order crashed Python.
+- A failed `build_pcb.py` leaves an empty board file; fix the error and run it again.
+- The 3V programming pad is on the outside: lacquer the dots after flashing.
+- LCSC has no P75 pogo pins; the holder is made for PG1000-01-010P (barrel 1.5, flange 2.0, tip 0.9, 7.2 mm free length).
+- CR2032 cells: LCSC international has no product page for the cells found on its Chinese site, so buy them locally.
+
+### 6. To do
+- Print and assemble the flashing holder (`case/flash-holder.scad`, two STL files, pogo pins C49451494); fit only checked in CAD.
+- Order the boards (check the cost of the serial number option and whether it combines with assembly) and, at LCSC, the LEDs and pogo pins; buy CR2032 cells locally.
+- Solder D1 and flash every pin (the PC still needs `libusb-1.0-0-dev` and the minichlink udev rules).
+- Measure current, range and reply timing (see "First-board checks" in the README).
+
+### 7. Blog post
+Draft in the website project: `content/posts/designing-a-circuit-board-with-claude-code.md` (not published). Update it with photos and measurements once the first pins work.

@@ -1,0 +1,12 @@
+Comment,Designator,Footprint,LCSC Part #,Qty per pin,Qty for 5 pins,Source
+CH572D,U1,CH572D_QFN20,C46597863,1,5,JLCPCB assembly
+32MHz 12pF,Y1,CRYSTAL-SMD_4P-L3.2-W2.5-BL,C9009,1,5,JLCPCB assembly
+100nF,C1,C_0402_1005Metric,C1525,1,5,JLCPCB assembly
+10uF,"C2,C3",C_0402_1005Metric,C15525,2,10,JLCPCB assembly
+5.1k,R1,R_0402_1005Metric,C25905,1,5,JLCPCB assembly
+330R,R2,R_0402_1005Metric,C25104,1,5,JLCPCB assembly
+MHT150URCT red,D1,LED_1206_Front,C2764893,1,5,"order at LCSC (plus spares), solder by hand on the front"
+TS-1187A,SW1,TS-1187A,C318884,1,5,JLCPCB assembly
+CR2032 holder,BT1,BAT-SMD_XDCR-2032-603,C7498148,1,5,JLCPCB assembly
+"Pogo pin PG1000-01-010P (for the flashing holder, not on the board)",,"barrel 1.5 mm, tip 0.9 mm",C49451494,,4 for one holder,order at LCSC (plus spares)
+"CR2032 3V lithium cell, plain (no solder tabs), e.g. Panasonic / Maxell / Renata / Murata",,20 x 3.2 mm,,1,5,local shop: LCSC international has no page for these cells (checked 2026-12-27)
