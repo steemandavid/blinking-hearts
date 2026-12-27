@@ -44,10 +44,15 @@ ERC 0, DRC 0, unconnected 0, schematic parity 0 on the final board. Firmware log
 - The 3V programming pad is on the outside: lacquer the dots after flashing.
 - LCSC has no P75 pogo pins; the holder is made for PG1000-01-010P (barrel 1.5, flange 2.0, tip 0.9, 7.2 mm free length).
 - CR2032 cells: LCSC international has no product page for the cells found on its Chinese site, so buy them locally.
+- No protection against a battery put in upside down; it can damage the chip.
+- Boot loader does not start with USB connected: hold the button, insert the battery, then plug in USB (the PC pulls D+ down, about 2 V calculated).
+- Pin 4 of the CH572D is "NC, reserved" in the datasheet but `VDDK` in WCH's schematic: leave it open, never ground it.
 
 ### 6. To do
 - Print and assemble the flashing holder (`case/flash-holder.scad`, two STL files, pogo pins C49451494); fit only checked in CAD.
 - Order the boards (check the cost of the serial number option and whether it combines with assembly) and, at LCSC, the LEDs and pogo pins; buy CR2032 cells locally.
+- Check pin 1 of U1 and the + of BT1 in JLCPCB's placement preview when ordering.
+- Start with two pins and test them together before finishing the rest.
 - Solder D1 and flash every pin (the PC still needs `libusb-1.0-0-dev` and the minichlink udev rules).
 - Measure current, range and reply timing (see "First-board checks" in the README).
 
