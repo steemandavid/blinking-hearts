@@ -1,5 +1,17 @@
 # Blinking Hearts: changelog
 
+## 2026-12-29: Order check
+- ERC, DRC and parity still 0; the files in `fab/` matched a fresh export. All 8 assembled parts in stock at JLCPCB.
+- Finish changed from lead-free HASL to **HASL with lead**: JLCPCB lists no other finish for red 1.6 mm boards with Economic assembly.
+  The front gets clear lacquer after soldering and flashing. Only the finish label in the board and gerber job file changed.
+- Hand assembly on a hot plate considered: saves only about $11 to 20 for 5 pins, so JLCPCB assembles them.
+- JLCPCB X-rays QFN parts automatically and may charge for it (estimated up to about $8 for 5 pins).
+- New `fab/bom-lcsc.csv`, written by `export_fab.py`: 10 LEDs and 10 pogo pins to order at LCSC (minimums are 10 and 5).
+- JLCPCB order form checked on screenshots: all 8 BOM lines matched (parts EUR 4.00), and U1 pin 1, the BT1 + side and Y1 pin 1
+  are placed correctly. No rotation fixes needed in `cpl.csv`. This closes the placement check in the 2026-12-27 to-do list.
+- Not seen yet: the final quote (X-ray cost, serial number together with assembly). The order itself is not confirmed here.
+- Next: order at JLCPCB and LCSC, buy CR2032 cells, print the flashing holder. On arrival: LED, flash, lacquer, and test two pins first.
+
 ## 2026-12-27: Rev 1 designed, ready to order
 
 Goal: heart-shaped PCB pins for the family that blink a heartbeat when another one is near, built cheaply with JLCPCB assembly.

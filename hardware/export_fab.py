@@ -31,3 +31,8 @@ with open('fab/bom-complete.csv','w',newline='') as f:
     for (v,fp,l),refs in groups.items(): w.writerow([v,','.join(refs),fp,l,len(refs),5*len(refs),'order at LCSC (plus spares), solder by hand on the front' if HAND&set(refs) else 'JLCPCB assembly'])
     w.writerow(['Pogo pin PG1000-01-010P (for the flashing holder, not on the board)','','barrel 1.5 mm, tip 0.9 mm','C49451494','','4 for one holder','order at LCSC (plus spares)'])
     w.writerow(['CR2032 3V lithium cell, plain (no solder tabs), e.g. Panasonic / Maxell / Renata / Murata','','20 x 3.2 mm','',1,5,'local shop: LCSC international has no page for these cells (checked 2026-12-27)'])
+# what you order yourself at LCSC, with spares (upload at lcsc.com/bom)
+with open('fab/bom-lcsc.csv','w',newline='') as f:
+    w=csv.writer(f); w.writerow(['LCSC Part Number','Manufacturer Part Number','Quantity','Description'])
+    w.writerow([PARTS['D1'][2],PARTS['D1'][0].split()[0],10,'Red LED 1206 (5 needed)'])
+    w.writerow(['C49451494','PG1000-01-010P',10,'Pogo pin for the flashing holder (3 needed)'])

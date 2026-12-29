@@ -171,7 +171,7 @@ if '(stackup' not in s:
 			(layer "B.Mask" (type "Bottom Solder Mask") (color "Red") (thickness 0.01))
 			(layer "B.Paste" (type "Bottom Solder Paste"))
 			(layer "B.SilkS" (type "Bottom Silk Screen") (color "White"))
-			(copper_finish "HAL lead-free")
+			(copper_finish "HAL SnPb")
 			(dielectric_constraints no)
 		)''',1)
     open(OUT,'w').write(s)

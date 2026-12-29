@@ -27,7 +27,8 @@ hearts find each other in 30 s on average, 70 s in 95 % of cases. Estimates, to 
 Everything is tunable in `firmware/config.h` (range, timing, family number).
 
 ## Order at JLCPCB
-1. Upload `hardware/fab/gerbers.zip`. 2 layers, **1.6 mm** (the antenna is made for it), **red**, 5 pcs, HASL lead-free.
+1. Upload `hardware/fab/gerbers.zip`. 2 layers, **1.6 mm** (the antenna is made for it), **red**, 5 pcs, **HASL with lead**:
+   JLCPCB lists no lead-free finish for red 1.6 mm boards with Economic assembly (checked 2026-12-29). See "Lacquer the front" below.
    Mark on PCB: choose **2D Barcode (Serial Number)**, then **Number only** and **Specify Position**. The number replaces the
    white 10 x 2 mm block on the **back**. JLCPCB stopped printing order numbers in May 2026; this serial number is the
    replacement (you choose prefix and start value). Add as PCB remark: "Print the number only at the white 10x2 mm block on
@@ -40,7 +41,7 @@ Everything is tunable in `firmware/config.h` (range, timing, family number).
 Parts with a loading fee: U1, Y1, BT1. D1 is deliberately not in the files: you solder it.
 
 ## Solder the LED
-Order **MHT150URCT, LCSC C2764893** at LCSC (see `hardware/fab/bom-complete.csv`, not for upload): red, 450-900 mcd at 20 mA,
+Order **MHT150URCT, LCSC C2764893** at LCSC (upload `hardware/fab/bom-lcsc.csv` there: LEDs and pogo pins, with spares): red, 450-900 mcd at 20 mA,
 130 degrees. Here it runs at only about 3 mA. Any other **red** 1206 LED works too (blue, white and most green ones need more voltage than a CR2032 gives). It goes on the front, in the
 centre. **Cathode towards the small white bar**, on the right when you look at the front.
 On the MHT150URCT the arrow on the **underside** points to the cathode. Do not go by the mark on top: in the datasheet it
@@ -49,6 +50,11 @@ The silver heart is bare metal connected to battery minus: keep solder from the 
 Remove the battery first.
 
 The batteries (plain CR2032, no solder tabs) are best bought locally; LCSC international does not list them.
+
+### Lacquer the front
+The bare metal on the front contains lead. After soldering the LED **and** flashing, cover all silver parts (facets, heart and the four
+dots) with clear lacquer, and wash your hands after handling unlacquered boards. Keep lacquer off the battery contacts and the button on
+the back. The programming dots no longer make contact afterwards: scrape them clean to flash again.
 
 ## Family number
 Hearts only react to hearts with the same number. Before building, create `firmware/family.h` with your own random one:
@@ -85,8 +91,8 @@ Positions in mm from the centre of the board, **looking at the front** (x to the
 3. `cd firmware && make flash` (once before: `make deps`, `libusb-1.0-0-dev`, `libudev-dev` and the udev rules in
    `firmware/ch32fun/minichlink/99-minichlink.rules`), or load the `blinking-heart.bin` that `make` builds with WCHISPTool on Windows.
 
-The 3V dot stays exposed: metal touching it and the silver heart or another silver facet shorts the battery. A drop of clear
-lacquer on the dots after flashing prevents that.
+The 3V dot stays exposed: metal touching it and the silver heart or another silver facet shorts the battery. The
+lacquer on the front (see "Lacquer the front") prevents that.
 
 ## Parts check (2026-12-27)
 Every part was compared with its datasheet, and every footprint with the maker's drawing. Nothing on the board had to change.
